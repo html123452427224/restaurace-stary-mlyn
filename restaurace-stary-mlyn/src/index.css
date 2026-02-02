@@ -1,0 +1,211 @@
+/* ==========================================================================
+   Global styles & design tokens (shared across the app)
+   - Keep section-specific styles in page-level CSS files.
+   ========================================================================== */
+
+:root {
+  /* Colors (nature / mountain / elegant) */
+  --forest-950: #15241f;
+  --forest-900: #1f332c;
+  --forest-800: #274238;
+  --forest-700: #2f4a3c;
+
+  --cream-100: #f5f0e6;
+  --cream-050: #fbf8f1;
+
+  --ink-900: #121614;
+  --ink-800: #1d231f;
+  --ink-700: #3f4742;
+
+  --accent-500: #d7b45a; /* warm golden accent */
+
+  /* Typography */
+  --font-sans: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  /* Layout */
+  --container: 1120px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+
+  /* Shadows */
+  --shadow-sm: 0 8px 18px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 14px 30px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 22px 50px rgba(0, 0, 0, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink-900);
+  background: var(--cream-050);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--accent-500) 60%, white);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Shared utilities
+   ========================================================================== */
+
+.container {
+  width: min(var(--container), calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.section {
+  padding: clamp(52px, 6vw, 86px) 0;
+}
+
+.section--cream {
+  background: var(--cream-100);
+}
+
+.section-head {
+  text-align: center;
+  max-width: 72ch;
+  margin: 0 auto;
+}
+
+.section-head--invert {
+  color: var(--cream-100);
+}
+
+.h2 {
+  font-family: var(--font-serif);
+  letter-spacing: 0.2px;
+  margin: 0;
+  font-size: clamp(26px, 3.2vw, 36px);
+  line-height: 1.15;
+}
+
+.h2--invert {
+  color: var(--cream-100);
+}
+
+.lead {
+  margin: 10px auto 0;
+  color: var(--ink-700);
+  font-size: 15px;
+}
+
+.lead--invert {
+  color: color-mix(in oklab, var(--cream-100) 82%, transparent);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 720;
+  letter-spacing: 0.1px;
+  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease,
+    box-shadow 160ms ease, color 160ms ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: color-mix(in oklab, var(--accent-500) 76%, white);
+  color: #1c1c1c;
+  box-shadow: 0 12px 26px rgba(215, 180, 90, 0.28);
+}
+
+.btn--primary:hover {
+  background: color-mix(in oklab, var(--accent-500) 86%, white);
+}
+
+.btn--ghost {
+  background: color-mix(in oklab, white 10%, transparent);
+  border-color: color-mix(in oklab, white 18%, transparent);
+  color: color-mix(in oklab, white 92%, transparent);
+}
+
+.btn--ghost:hover {
+  background: color-mix(in oklab, white 14%, transparent);
+}
+
+.btn--accent {
+  background: color-mix(in oklab, var(--accent-500) 82%, white);
+  color: #1c1c1c;
+  box-shadow: 0 18px 40px rgba(215, 180, 90, 0.22);
+  border-color: color-mix(in oklab, black 12%, transparent);
+}
+
+.btn--accent:hover {
+  background: color-mix(in oklab, var(--accent-500) 90%, white);
+}
+
+/* Skip link (a11y) */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 10px;
+  z-index: 100;
+  background: white;
+  color: var(--ink-900);
+  padding: 10px 12px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.skip-link:focus {
+  left: 10px;
+}
+
+/* Screen-reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+@media (max-width: 520px) {
+  .container {
+    width: min(var(--container), calc(100% - 32px));
+  }
+}
